@@ -28,7 +28,7 @@ A website can’t read or change a headset’s settings, so QuestHub never prete
 
 ## Privacy
 
-Everything is stored locally (localStorage + IndexedDB). There are no accounts and no analytics. QuestHub only contacts other sites for the optional speed test (`speed.cloudflare.com`) and the Sideloader page, which embeds the third-party LoadQuestThings site.
+Everything is stored locally (localStorage + IndexedDB). There are no accounts and no analytics. QuestHub only contacts other sites for the optional speed test (`speed.cloudflare.com`) and the Sideloader page, which embeds the LoadQuestThings site.
 
 ## Development
 
