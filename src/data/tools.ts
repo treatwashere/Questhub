@@ -131,8 +131,8 @@ export const TOOLS: ToolDef[] = [
     path: '/sideloader',
     icon: PackagePlus,
     short: 'Install APKs from your computer',
-    description: 'Sideload apps and games onto your headset with QuestLoad, embedded right inside QuestHub.',
-    keywords: ['sideload', 'apk', 'install', 'adb', 'developer mode', 'questload', 'usb', 'obb'],
+    description: 'Sideload apps and games onto your headset with LoadQuestThings, embedded right inside QuestHub.',
+    keywords: ['sideload', 'apk', 'install', 'adb', 'developer mode', 'questload', 'loadquestthings', 'usb', 'obb'],
     gradient: 'from-orange-400 to-pink-500',
   },
 ];

@@ -16,7 +16,7 @@
 | **Screenshot Manager** | Upload, preview, categorise, sort, download and delete captures (stored in IndexedDB); auto-reads Quest file names |
 | **Wi-Fi Analyzer** | Real download/upload/ping/jitter test via Cloudflare’s speed-test servers, VR quality grade, history and a troubleshooting guide |
 | **Update Tracker** | Record the latest version from Meta’s official notes, compare with your headset, log your update history, reference timeline |
-| **App & Game Sideloader** | Embeds [QuestLoad](https://questload.vercel.app) for installing APKs, with full-screen mode, reload and an open-in-new-tab fallback |
+| **App & Game Sideloader** | Embeds [LoadQuestThings](https://loadquestthings.vercel.app) for installing APKs, with full-screen mode, reload and an open-in-new-tab fallback |
 | **App Library** | Catalogue apps with custom categories, search/filter/sort, favourites and custom lists |
 | **Settings** | Theme (Void / Midnight / Light), accent colour, preferred headset, units, time format, reduced motion, backup export/import, clear data |
 
@@ -28,7 +28,7 @@ A website can’t read or change a headset’s settings, so QuestHub never prete
 
 ## Privacy
 
-Everything is stored locally (localStorage + IndexedDB). There are no accounts and no analytics. QuestHub only contacts other sites for the optional speed test (`speed.cloudflare.com`) and the Sideloader page, which embeds the third-party QuestLoad site.
+Everything is stored locally (localStorage + IndexedDB). There are no accounts and no analytics. QuestHub only contacts other sites for the optional speed test (`speed.cloudflare.com`) and the Sideloader page, which embeds the third-party LoadQuestThings site.
 
 ## Development
 

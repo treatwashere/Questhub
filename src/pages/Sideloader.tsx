@@ -5,7 +5,7 @@ import { Button } from '../components/ui/Button';
 import { Notice, Spinner } from '../components/ui/States';
 import { cn } from '../lib/cn';
 
-export const SIDELOADER_URL = 'https://questload.vercel.app';
+export const SIDELOADER_URL = 'https://loadquestthings.vercel.app';
 
 export default function Sideloader() {
   const [loaded, setLoaded] = useState(false);
@@ -38,7 +38,7 @@ export default function Sideloader() {
       <PageHeader
         toolId="sideloader"
         title="App & Game Sideloader"
-        description="Install apps and games onto your headset from your computer, using QuestLoad embedded below."
+        description="Install apps and games onto your headset from your computer, using LoadQuestThings embedded below."
         actions={
           <>
             <Button icon={<RotateCcw size={15} />} onClick={() => setReloadKey((k) => k + 1)}>
@@ -61,7 +61,7 @@ export default function Sideloader() {
           Sideloading needs developer mode turned on for your headset (in the Meta Horizon app), a USB-C data cable, and a Chromium-based desktop browser such as Chrome or Edge.
         </Notice>
         <Notice tone="warn" icon={<ShieldAlert size={16} />} title="Only install what you trust">
-          QuestLoad is a separate third-party site. QuestHub doesn’t check the files you install, so only sideload apps from sources you trust.
+          LoadQuestThings is a separate third-party site. QuestHub doesn’t check the files you install, so only sideload apps from sources you trust.
         </Notice>
       </div>
 
@@ -78,7 +78,7 @@ export default function Sideloader() {
             <span className="h-2.5 w-2.5 rounded-full bg-warn/70" />
             <span className="h-2.5 w-2.5 rounded-full bg-good/70" />
           </span>
-          <span className="min-w-0 flex-1 truncate rounded-lg bg-base/60 px-3 py-1 text-center font-mono text-xs text-muted">questload.vercel.app</span>
+          <span className="min-w-0 flex-1 truncate rounded-lg bg-base/60 px-3 py-1 text-center font-mono text-xs text-muted">loadquestthings.vercel.app</span>
           <Button size="icon-sm" variant="ghost" onClick={() => setExpanded((e) => !e)} aria-label={expanded ? 'Exit full screen' : 'Full screen'} title={expanded ? 'Exit full screen (Esc)' : 'Full screen'}>
             {expanded ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
           </Button>
@@ -88,7 +88,7 @@ export default function Sideloader() {
             <div className="absolute inset-0 grid place-items-center bg-surface">
               <div className="flex flex-col items-center gap-3 text-center">
                 <Spinner size={28} />
-                <p className="text-sm text-muted">Loading QuestLoad…</p>
+                <p className="text-sm text-muted">Loading LoadQuestThings…</p>
                 {slow && (
                   <p className="max-w-sm text-xs text-subtle">
                     Taking a while. The site may be offline or may not allow embedding —{' '}
@@ -104,7 +104,7 @@ export default function Sideloader() {
           <iframe
             key={reloadKey}
             src={SIDELOADER_URL}
-            title="QuestLoad app and game sideloader"
+            title="LoadQuestThings app and game sideloader"
             className="h-full w-full border-0 bg-white"
             onLoad={() => setLoaded(true)}
             // WebUSB (ADB over USB) inside a cross-origin frame must be allowed explicitly.
