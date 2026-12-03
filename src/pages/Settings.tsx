@@ -230,7 +230,7 @@ export default function Settings() {
             <p>Everything your Meta Quest needs — a free, account-free toolkit for planning, tracking and optimising your VR setup.</p>
             <p className="flex items-start gap-2">
               <ShieldCheck size={16} className="mt-0.5 shrink-0 text-good" />
-              Privacy first: your data never leaves this browser. The only network request QuestHub makes is the optional Wi-Fi speed test, which contacts Cloudflare’s speed-test servers.
+              Privacy first: your data never leaves this browser. QuestHub only contacts other sites when you use the Wi-Fi speed test (Cloudflare’s speed-test servers) or open the Sideloader, which embeds the third-party LoadQuestThings site.
             </p>
             <p className="text-xs text-subtle">
               QuestHub is an independent project and is not affiliated with, endorsed by or sponsored by Meta Platforms, Inc. Meta, Meta Quest and Meta Horizon are trademarks of Meta Platforms, Inc.

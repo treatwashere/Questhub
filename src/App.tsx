@@ -15,6 +15,7 @@ const Screenshots = lazy(() => import('./pages/Screenshots'));
 const Wifi = lazy(() => import('./pages/Wifi'));
 const Updates = lazy(() => import('./pages/Updates'));
 const Library = lazy(() => import('./pages/Library'));
+const Sideloader = lazy(() => import('./pages/Sideloader'));
 const Guides = lazy(() => import('./pages/Guides'));
 const SettingsPage = lazy(() => import('./pages/Settings'));
 const NotFound = lazy(() => import('./pages/NotFound'));
@@ -35,6 +36,7 @@ const router = createBrowserRouter([
       { path: '/wifi', element: <Wifi /> },
       { path: '/updates', element: <Updates /> },
       { path: '/library', element: <Library /> },
+      { path: '/sideloader', element: <Sideloader /> },
       { path: '/guides', element: <Guides /> },
       { path: '/settings', element: <SettingsPage /> },
       { path: '*', element: <NotFound /> },

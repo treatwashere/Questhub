@@ -11,6 +11,7 @@ import {
   Wifi,
   RefreshCw,
   LibraryBig,
+  PackagePlus,
   BookOpen,
   Settings,
   type LucideIcon,
@@ -39,6 +40,7 @@ export const NAV_TOOLS: NavItem[] = [
   { label: 'Wi-Fi Analyzer', path: '/wifi', icon: Wifi, toolId: 'wifi' },
   { label: 'Update Tracker', path: '/updates', icon: RefreshCw, toolId: 'updates' },
   { label: 'App Library', path: '/library', icon: LibraryBig, toolId: 'library' },
+  { label: 'Sideloader', path: '/sideloader', icon: PackagePlus, toolId: 'sideloader' },
 ];
 
 export const NAV_FOOTER: NavItem[] = [
