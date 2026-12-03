@@ -12,7 +12,32 @@ export default function Sideloader() {
   const [slow, setSlow] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const [expanded, setExpanded] = useState(false);
-  const frameWrap = useRef<HTMLDivElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [nativeFs, setNativeFs] = useState(false);
+
+  // Prefer the browser's real full-screen mode; fall back to an in-page overlay where it isn't supported (e.g. iPhone Safari).
+  const enterFullScreen = async () => {
+    const el = wrapRef.current;
+    if (el?.requestFullscreen) {
+      try {
+        await el.requestFullscreen();
+        return;
+      } catch {
+        /* fall through to overlay */
+      }
+    }
+    setExpanded(true);
+  };
+  const exitFullScreen = () => {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    setExpanded(false);
+  };
+
+  useEffect(() => {
+    const onChange = () => setNativeFs(document.fullscreenElement === wrapRef.current);
+    document.addEventListener('fullscreenchange', onChange);
+    return () => document.removeEventListener('fullscreenchange', onChange);
+  }, []);
 
   // If the embed hasn't loaded after a while, the site may block framing or be offline.
   useEffect(() => {
@@ -44,6 +69,9 @@ export default function Sideloader() {
             <Button icon={<RotateCcw size={15} />} onClick={() => setReloadKey((k) => k + 1)}>
               Reload
             </Button>
+            <Button icon={<Maximize2 size={15} />} onClick={enterFullScreen}>
+              Full screen
+            </Button>
             <a
               href={SIDELOADER_URL}
               target="_blank"
@@ -66,24 +94,13 @@ export default function Sideloader() {
       </div>
 
       <div
-        ref={frameWrap}
+        ref={wrapRef}
         className={cn(
           'overflow-hidden border border-line bg-surface',
-          expanded ? 'fixed inset-0 z-[85] rounded-none' : 'relative rounded-2xl',
+          expanded ? 'fixed inset-0 z-[85] rounded-none' : nativeFs ? 'relative rounded-none border-0' : 'relative rounded-2xl',
         )}
       >
-        <div className="flex items-center gap-2 border-b border-line bg-surface-2/60 px-3 py-2">
-          <span className="flex gap-1.5" aria-hidden="true">
-            <span className="h-2.5 w-2.5 rounded-full bg-bad/70" />
-            <span className="h-2.5 w-2.5 rounded-full bg-warn/70" />
-            <span className="h-2.5 w-2.5 rounded-full bg-good/70" />
-          </span>
-          <span className="min-w-0 flex-1 truncate rounded-lg bg-base/60 px-3 py-1 text-center font-mono text-xs text-muted">loadquestthings.vercel.app</span>
-          <Button size="icon-sm" variant="ghost" onClick={() => setExpanded((e) => !e)} aria-label={expanded ? 'Exit full screen' : 'Full screen'} title={expanded ? 'Exit full screen (Esc)' : 'Full screen'}>
-            {expanded ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
-          </Button>
-        </div>
-        <div className={cn('relative', expanded ? 'h-[calc(100dvh-45px)]' : 'h-[75vh] min-h-[520px]')}>
+        <div className={cn('relative', expanded || nativeFs ? 'h-dvh' : 'h-[75vh] min-h-[520px]')}>
           {!loaded && (
             <div className="absolute inset-0 grid place-items-center bg-surface">
               <div className="flex flex-col items-center gap-3 text-center">
@@ -111,6 +128,17 @@ export default function Sideloader() {
             allow="usb; fullscreen; clipboard-read; clipboard-write"
             referrerPolicy="no-referrer"
           />
+          {(expanded || nativeFs) && (
+            <Button
+              variant="primary"
+              icon={<Minimize2 size={15} />}
+              onClick={exitFullScreen}
+              className="absolute bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 shadow-2xl"
+              title="Exit full screen (Esc)"
+            >
+              Exit full screen
+            </Button>
+          )}
         </div>
       </div>
 
