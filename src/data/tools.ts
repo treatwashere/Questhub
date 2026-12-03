@@ -8,6 +8,7 @@ import {
   Wifi,
   RefreshCw,
   LibraryBig,
+  PackagePlus,
   Headset,
   type LucideIcon,
 } from 'lucide-react';
@@ -123,6 +124,16 @@ export const TOOLS: ToolDef[] = [
     description: 'Catalogue your apps and games into categories, search and filter them and build favourites lists.',
     keywords: ['games', 'apps', 'collection', 'favourites', 'favorites', 'categories', 'lists'],
     gradient: 'from-cyan-400 to-emerald-400',
+  },
+  {
+    id: 'sideloader',
+    name: 'App & Game Sideloader',
+    path: '/sideloader',
+    icon: PackagePlus,
+    short: 'Install APKs from your computer',
+    description: 'Sideload apps and games onto your headset with QuestLoad, embedded right inside QuestHub.',
+    keywords: ['sideload', 'apk', 'install', 'adb', 'developer mode', 'questload', 'usb', 'obb'],
+    gradient: 'from-orange-400 to-pink-500',
   },
 ];
 
