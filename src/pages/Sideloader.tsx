@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ExternalLink, RotateCcw, Maximize2, Minimize2, ShieldAlert, Usb, Info } from 'lucide-react';
+import { ExternalLink, RotateCcw, Maximize2, Minimize2, Usb, Info } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { Button } from '../components/ui/Button';
 import { Notice, Spinner } from '../components/ui/States';
@@ -84,12 +84,9 @@ export default function Sideloader() {
         }
       />
 
-      <div className="grid gap-3 md:grid-cols-2">
+      <div>
         <Notice icon={<Usb size={16} />} title="Before you start">
           Sideloading needs developer mode turned on for your headset (in the Meta Horizon app), a USB-C data cable, and a Chromium-based desktop browser such as Chrome or Edge.
-        </Notice>
-        <Notice tone="warn" icon={<ShieldAlert size={16} />} title="Only install what you trust">
-          LoadQuestThings is a separate third-party site. QuestHub doesn’t check the files you install, so only sideload apps from sources you trust.
         </Notice>
       </div>
 
